@@ -10,6 +10,14 @@ const bookingLabel = "Book a fit call";
 const fitCheckUrl = "/pilot#fit-check";
 const contactEmail = process.env.CONTACT_EMAIL || process.env.PILOT_CONTACT_EMAIL || "";
 
+// Founder block. Edit these before launch; drop a square photo at public/founder.jpg and set photo to "/founder.jpg".
+const founder = {
+  name: "James Brooks",
+  role: "Founder",
+  photo: "",
+  linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "",
+};
+
 const services = [
   {
     number: "01",
@@ -90,7 +98,7 @@ function Mark() {
   );
 }
 
-function BookingLink({ className = "button button-primary", children = bookingLabel }) {
+function BookingLink({ className = "button button-primary", children = bookingLabel as React.ReactNode }: { className?: string; children?: React.ReactNode }) {
   const external = bookingUrl.startsWith("http");
   return (
     <a className={className} href={bookingUrl} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
@@ -299,9 +307,38 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="founder" className="founder shell section-pad" aria-labelledby="founder-heading">
+          <div className="section-index"><span>06</span><span>Who you work with</span></div>
+          <div className="founder-grid">
+            <div className="founder-photo">
+              {founder.photo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={founder.photo} alt={`${founder.name}, ${founder.role} of Outbound Theory`} width={480} height={480} />
+              ) : (
+                <span aria-hidden="true">{founder.name.split(" ").map((part) => part[0]).join("")}</span>
+              )}
+            </div>
+            <div className="founder-copy">
+              <h2 id="founder-heading">You work with the person <em>building your system.</em></h2>
+              <p>
+                I’m {founder.name.split(" ")[0]}. I’ve spent more than ten years building data and analytics systems for large companies in automotive, media, and healthcare.
+                Outbound Theory brings the same discipline to cold email: define the market precisely, measure what the replies are telling us, and scale only what’s working.
+              </p>
+              <p>There’s no account manager in the middle. I build your targeting, review your campaigns, and walk you through the weekly report.</p>
+              <div className="founder-meta">
+                <span><strong>{founder.name}</strong> · {founder.role}</span>
+                {founder.linkedin && <a className="text-link" href={founder.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>}
+              </div>
+              <div className="section-cta-actions">
+                <BookingLink>Book a fit call with {founder.name.split(" ")[0]}</BookingLink>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section id="fit" className="fit shell section-pad">
           <div className="fit-heading">
-            <div className="section-index"><span>06</span><span>Working together</span></div>
+            <div className="section-index"><span>07</span><span>Working together</span></div>
             <h2>Good outbound starts with an honest fit.</h2>
           </div>
           <div className="fit-columns">
@@ -333,7 +370,7 @@ export default function Home() {
         <section id="faq" className="faq section-pad">
           <div className="shell faq-grid">
             <div className="faq-heading">
-              <div className="section-index"><span>07</span><span>Good questions</span></div>
+              <div className="section-index"><span>08</span><span>Good questions</span></div>
               <h2>Before we talk.</h2>
               <p>Straight answers about the work and what to expect.</p>
               <div className="faq-ask">
