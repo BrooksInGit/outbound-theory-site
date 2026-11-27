@@ -1,4 +1,5 @@
 import { MobileMenu } from "@/components/MobileMenu";
+import { StickyCta } from "@/components/StickyCta";
 
 // Every primary CTA says the same thing and goes to the same place.
 // With NEXT_PUBLIC_BOOKING_URL set, buttons open the scheduler directly.
@@ -386,6 +387,7 @@ export default function Home() {
           <a href="#top">Back to top ↑</a>
         </div>
       </footer>
+      <StickyCta bookingUrl={bookingUrl} bookingLabel={bookingLabel} />
     </main>
   );
 }

@@ -574,6 +574,17 @@ button, summary, a { -webkit-tap-highlight-color: transparent; }
   .footer-bottom { display: grid; gap: 0.8rem; }
 }
 
+.sticky-cta { display: none; }
+@media (max-width: 64rem) {
+  .sticky-cta { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--ink); box-shadow: 0 -0.5rem 1.5rem rgba(16,24,32,0.08); transform: translateY(110%); transition: transform 240ms ease; }
+  .sticky-cta.is-visible { transform: translateY(0); }
+  .sticky-cta > span { font-size: 0.72rem; font-weight: 600; color: var(--muted); }
+  .sticky-cta .button { min-height: 3rem; gap: 1rem; padding: 0.6rem 0.7rem 0.6rem 1rem; }
+  .sticky-cta .arrow { width: 1.5rem; height: 1.5rem; }
+  .footer { padding-bottom: 6rem; }
+}
+@media (max-width: 24rem) { .sticky-cta > span { display: none; } .sticky-cta .button { width: 100%; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
