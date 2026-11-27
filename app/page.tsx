@@ -1,8 +1,13 @@
 import { MobileMenu } from "@/components/MobileMenu";
 
+// Every primary CTA says the same thing and goes to the same place.
+// With NEXT_PUBLIC_BOOKING_URL set, buttons open the scheduler directly.
+// Without it, they scroll to #contact, which offers the fit check and email instead of a dead end.
 const hasBookingUrl = Boolean(process.env.NEXT_PUBLIC_BOOKING_URL);
-const bookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL || "#pilot";
-const bookingLabel = hasBookingUrl ? "Book a strategy call" : "Review the 60-day pilot";
+const bookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL || "#contact";
+const bookingLabel = "Book a fit call";
+const fitCheckUrl = "/pilot#fit-check";
+const contactEmail = process.env.CONTACT_EMAIL || process.env.PILOT_CONTACT_EMAIL || "";
 
 const services = [
   {
@@ -121,7 +126,7 @@ export default function Home() {
             </p>
             <div className="hero-actions">
               <BookingLink />
-              <a className="text-link" href="#process">See how it works <span aria-hidden="true">↓</span></a>
+              <a className="text-link" href={fitCheckUrl}>Or check your fit in 4 questions <span aria-hidden="true">→</span></a>
             </div>
             <p className="focus-line">
               <strong>You approve the audience and copy.</strong> Your main domain stays out of the sending system.
@@ -268,7 +273,7 @@ export default function Home() {
             <div className="pilot-commitment">
               <span>Our commitment</span>
               <p>If we miss an agreed build or launch deliverable for reasons within our control, management fees pause until it is delivered.</p>
-              <BookingLink className="button button-light" />
+              <BookingLink className="button button-light">Book a fit call for the pilot</BookingLink>
             </div>
           </div>
         </section>
@@ -324,7 +329,16 @@ export default function Home() {
             <p className="eyebrow"><span>A useful first conversation</span></p>
             <h2>Let’s pressure-test your <em>outbound theory.</em></h2>
             <p>Bring your offer, your best customer profile, and your questions. We’ll tell you where we see signal—and where we do not.</p>
-            <BookingLink className="button button-light" />
+            {hasBookingUrl ? (
+              <BookingLink className="button button-light">Pick a time for your fit call</BookingLink>
+            ) : (
+              <a className="button button-light" href={fitCheckUrl}><span>Start with the 4-question fit check</span><Arrow /></a>
+            )}
+            <p className="booking-note">20 minutes · You leave with a target segment and three outreach angles, whether or not we work together.</p>
+            <div className="contact-alt">
+              {hasBookingUrl && <a href={fitCheckUrl}>Not ready to talk? Check your fit in 4 questions →</a>}
+              {contactEmail && <a href={`mailto:${contactEmail}?subject=Outbound%20Theory%20inquiry`}>Prefer email? {contactEmail}</a>}
+            </div>
           </div>
         </section>
       </div>
