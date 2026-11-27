@@ -13,15 +13,35 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Connect the booking link
 
-Copy `.env.example` to `.env.local`, then replace the example URL with the live Cal.com, Calendly, HubSpot, or other scheduling URL:
+Copy `.env.example` to `.env.local`, then set the live Cal.com, Calendly, HubSpot, or other scheduling URL:
 
 ```bash
 NEXT_PUBLIC_BOOKING_URL=https://cal.com/your-live-link
+CONTACT_EMAIL=hello@outboundtheory.io        # optional, shown as an email fallback
+NEXT_PUBLIC_LINKEDIN_URL=https://linkedin.com/in/...  # optional, shown in the founder section
 ```
 
-Every strategy-call CTA uses this one setting. Until it is set, the buttons become “Review the 60-day pilot” links and scroll to the pilot offer instead of presenting a broken booking action.
+Every primary CTA reads **Book a fit call** and uses this one setting: header, hero, after each section, niche cards, pilot, founder, FAQ, contact, footer, and the sticky mobile bar.
+
+Until the booking URL is set, those buttons scroll to `#contact`, which offers the 4-question fit check at `/pilot` (and the email address, if `CONTACT_EMAIL` is set) instead of a dead end.
 
 The dedicated campaign page is at `/pilot`. Its four-question fit check runs in the browser without sending or storing answers. A favorable or review-needed result offers the configured booking link. If booking is pending, set `PILOT_CONTACT_EMAIL` to a monitored inbox to let visitors open a prefilled email draft. With neither setting, visitors receive an on-page recommendation only.
+
+## Founder section
+
+Edit the `founder` object near the top of `app/page.tsx`. To add a photo, save a square image as `public/founder.jpg` and set `photo: "/founder.jpg"`. Until then a monogram shows.
+
+## Version history
+
+This folder is a git repository. Each change is its own commit, so you can undo one without losing the others:
+
+```bash
+git log --oneline            # see the history
+git revert <commit-id>       # undo one change, keep the rest
+git reset --hard <commit-id> # go back to that exact version (discards later changes)
+```
+
+To push it to GitHub: create an empty repository, then `git remote add origin <url>` and `git push -u origin main`.
 
 ## Production check
 

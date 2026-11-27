@@ -415,12 +415,16 @@ export default function Home() {
           <Mark />
           <p>B2B cold email,<br />built thoughtfully.</p>
           <nav aria-label="Footer navigation">
-            <a href="#services">Services</a><a href="#process">Process</a><a href="#pilot">Pilot</a><a href="#fit">Fit</a><a href="#faq">FAQs</a>
+            <a href="#services">Services</a><a href="#process">Process</a><a href="#pilot">Pilot</a><a href="#fit">Fit</a><a href="#faq">FAQs</a><a href={fitCheckUrl}>Fit check</a>
           </nav>
+        </div>
+        <div className="shell footer-cta">
+          <BookingLink className="button button-light" />
+          {contactEmail && <a href={`mailto:${contactEmail}`}>{contactEmail}</a>}
         </div>
         <div className="shell footer-bottom">
           <span>© {new Date().getFullYear()} Outbound Theory</span>
-          <span>outboundtheory.io</span>
+          <a href="/pilot/privacy">Privacy</a>
           <a href="#top">Back to top ↑</a>
         </div>
       </footer>
