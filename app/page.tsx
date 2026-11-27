@@ -98,6 +98,18 @@ function BookingLink({ className = "button button-primary", children = bookingLa
   );
 }
 
+function SectionCta({ lead, light = false, secondary }: { lead: string; light?: boolean; secondary?: React.ReactNode }) {
+  return (
+    <div className={`section-cta${light ? " light" : ""}`}>
+      <p>{lead}</p>
+      <div className="section-cta-actions">
+        <BookingLink className={light ? "button button-light" : "button button-primary"} />
+        {secondary}
+      </div>
+    </div>
+  );
+}
+
 export default function Home() {
   return (
     <main id="top">
@@ -186,6 +198,11 @@ export default function Home() {
                 </article>
               ))}
             </div>
+            <SectionCta
+              light
+              lead="Want this running for your firm in 2–4 weeks?"
+              secondary={<a className="text-link" href="#pilot">See what the pilot includes <span aria-hidden="true">↓</span></a>}
+            />
           </div>
         </section>
 
@@ -205,6 +222,7 @@ export default function Home() {
                 <li>Industry and role segmentation</li>
                 <li>Trigger-aware messaging</li>
               </ul>
+              <BookingLink className="panel-cta">Book a staffing fit call</BookingLink>
             </article>
             <article className="vertical-panel msp">
               <div className="vertical-kicker"><span>Focus 02</span><span>Technology</span></div>
@@ -215,6 +233,7 @@ export default function Home() {
                 <li>Operational signal research</li>
                 <li>Executive-level outreach</li>
               </ul>
+              <BookingLink className="panel-cta">Book an MSP fit call</BookingLink>
             </article>
           </div>
         </section>
@@ -239,6 +258,7 @@ export default function Home() {
                 </li>
               ))}
             </ol>
+            <SectionCta lead="Week 1 starts with a 20-minute fit call." />
           </div>
         </section>
 
@@ -303,6 +323,10 @@ export default function Home() {
               </ul>
             </article>
           </div>
+          <SectionCta
+            lead="Meet the best-fit criteria? Let’s confirm it on a call."
+            secondary={<a className="text-link" href={fitCheckUrl}>Not sure? Take the fit check <span aria-hidden="true">→</span></a>}
+          />
         </section>
 
         <section id="faq" className="faq section-pad">
@@ -311,6 +335,11 @@ export default function Home() {
               <div className="section-index"><span>07</span><span>Good questions</span></div>
               <h2>Before we talk.</h2>
               <p>Straight answers about the work and what to expect.</p>
+              <div className="faq-ask">
+                <span>Still have a question?</span>
+                <BookingLink className="text-link">Ask it on a fit call</BookingLink>
+                {contactEmail && <a className="text-link" href={`mailto:${contactEmail}`}>Or email {contactEmail}</a>}
+              </div>
             </div>
             <div className="faq-list">
               {faqs.map((faq, index) => (
