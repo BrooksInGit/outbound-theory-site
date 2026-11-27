@@ -161,6 +161,7 @@ button, summary, a { -webkit-tap-highlight-color: transparent; }
 .verticals h2,
 .process h2,
 .fit h2,
+.founder h2,
 .faq h2,
 .contact h2 {
   font-family: var(--serif);
@@ -461,7 +462,7 @@ button, summary, a { -webkit-tap-highlight-color: transparent; }
 
 .section-cta { margin-top: clamp(3rem, 6vw, 5rem); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; padding-top: 2rem; border-top: 1px solid var(--ink); }
 .section-cta.light { border-color: rgba(255,255,255,0.24); }
-.section-cta > p { max-width: 34rem; margin: 0; font-family: var(--serif); font-size: clamp(1.6rem, 2.6vw, 2.3rem); line-height: 1.05; letter-spacing: -0.03em; }
+.section-cta > p { max-width: 40rem; text-wrap: balance; margin: 0; font-family: var(--serif); font-size: clamp(1.6rem, 2.6vw, 2.3rem); line-height: 1.05; letter-spacing: -0.03em; }
 .section-cta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.8rem; }
 .section-cta.light .text-link { color: #f3f0e8; border-color: rgba(243,240,232,0.5); }
 .fit .section-cta, .process .section-cta { margin-left: auto; }
