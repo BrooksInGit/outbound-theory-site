@@ -80,7 +80,7 @@
 
 .cta:hover { background: var(--blue-deep); }
 .cta:active { background: var(--ink); }
-.cta span {
+.cta span[aria-hidden] {
   display: grid;
   width: 1.75rem;
   height: 1.75rem;

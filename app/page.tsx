@@ -1,12 +1,9 @@
+import { BookingLink } from "@/components/BookingLink";
+import { bookingUrl } from "@/components/booking";
 import { MobileMenu } from "@/components/MobileMenu";
 import { StickyCta } from "@/components/StickyCta";
 
-// Every primary CTA says the same thing and goes to the same place.
-// With NEXT_PUBLIC_BOOKING_URL set, buttons open the scheduler directly.
-// Without it, they scroll to #contact, which offers the fit check and email instead of a dead end.
-const hasBookingUrl = Boolean(process.env.NEXT_PUBLIC_BOOKING_URL);
-const bookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL || "#contact";
-const bookingLabel = "Book a fit call";
+const hasBookingUrl = Boolean(bookingUrl);
 const fitCheckUrl = "/pilot#fit-check";
 const contactEmail = process.env.CONTACT_EMAIL || process.env.PILOT_CONTACT_EMAIL || "";
 
@@ -98,15 +95,6 @@ function Mark() {
   );
 }
 
-function BookingLink({ className = "button button-primary", children = bookingLabel as React.ReactNode }: { className?: string; children?: React.ReactNode }) {
-  const external = bookingUrl.startsWith("http");
-  return (
-    <a className={className} href={bookingUrl} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
-      <span>{children}</span><Arrow />
-    </a>
-  );
-}
-
 function SectionCta({ lead, light = false, secondary }: { lead: string; light?: boolean; secondary?: React.ReactNode }) {
   return (
     <div className={`section-cta${light ? " light" : ""}`}>
@@ -134,7 +122,7 @@ export default function Home() {
           <a href="#faq">FAQs</a>
         </nav>
         <BookingLink className="nav-cta" />
-        <MobileMenu bookingUrl={bookingUrl} bookingLabel={bookingLabel} />
+        <MobileMenu />
       </header>
 
       <div id="main-content">
@@ -267,7 +255,7 @@ export default function Home() {
                 </li>
               ))}
             </ol>
-            <SectionCta lead="Week 1 starts with a 20-minute fit call." />
+            <SectionCta lead="Week 1 starts with a 30-minute fit call." />
           </div>
         </section>
 
@@ -401,7 +389,7 @@ export default function Home() {
             ) : (
               <a className="button button-light" href={fitCheckUrl}><span>Start with the 4-question fit check</span><Arrow /></a>
             )}
-            <p className="booking-note">20 minutes · You leave with a target segment and three outreach angles, whether or not we work together.</p>
+            <p className="booking-note">30 minutes · You leave with a target segment and three outreach angles, whether or not we work together.</p>
             <div className="contact-alt">
               {hasBookingUrl && <a href={fitCheckUrl}>Not ready to talk? Check your fit in 4 questions →</a>}
               {contactEmail && <a href={`mailto:${contactEmail}?subject=Outbound%20Theory%20inquiry`}>Prefer email? {contactEmail}</a>}
@@ -428,7 +416,7 @@ export default function Home() {
           <a href="#top">Back to top ↑</a>
         </div>
       </footer>
-      <StickyCta bookingUrl={bookingUrl} bookingLabel={bookingLabel} />
+      <StickyCta />
     </main>
   );
 }

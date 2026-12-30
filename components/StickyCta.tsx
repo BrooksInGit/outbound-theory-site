@@ -1,18 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
-type StickyCtaProps = {
-  bookingUrl: string;
-  bookingLabel: string;
-};
+import { BookingLink } from "./BookingLink";
 
 // Mobile-only bar that appears once the hero scrolls away and hides again
 // when the contact section is on screen, so the booking action is always one tap away.
-export function StickyCta({ bookingUrl, bookingLabel }: StickyCtaProps) {
+export function StickyCta() {
   const [pastHero, setPastHero] = useState(false);
   const [contactVisible, setContactVisible] = useState(false);
-  const external = bookingUrl.startsWith("http");
 
   useEffect(() => {
     const onScroll = () => setPastHero(window.scrollY > window.innerHeight * 0.9);
@@ -37,15 +32,7 @@ export function StickyCta({ bookingUrl, bookingLabel }: StickyCtaProps) {
   return (
     <div className={`sticky-cta${visible ? " is-visible" : ""}`} aria-hidden={!visible}>
       <span>60-day pilot · from $3,500/mo</span>
-      <a
-        className="button button-primary"
-        href={bookingUrl}
-        tabIndex={visible ? 0 : -1}
-        {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-      >
-        <span>{bookingLabel}</span>
-        <span aria-hidden="true" className="arrow">↗</span>
-      </a>
+      <BookingLink tabIndex={visible ? 0 : -1} />
     </div>
   );
 }

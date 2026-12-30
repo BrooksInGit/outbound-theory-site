@@ -1,17 +1,15 @@
 "use client";
 
 import { useRef } from "react";
+import { BookingLink } from "./BookingLink";
 
-type MobileMenuProps = {
-  bookingUrl: string;
-  bookingLabel: string;
-};
-
-export function MobileMenu({ bookingUrl, bookingLabel }: MobileMenuProps) {
+export function MobileMenu() {
   const menuRef = useRef<HTMLDetailsElement>(null);
-  const external = bookingUrl.startsWith("http");
   const closeMenu = () => {
-    if (menuRef.current) menuRef.current.open = false;
+    if (menuRef.current) {
+      menuRef.current.open = false;
+      menuRef.current.querySelector("summary")?.focus({ preventScroll: true });
+    }
   };
 
   return (
@@ -23,15 +21,7 @@ export function MobileMenu({ bookingUrl, bookingLabel }: MobileMenuProps) {
         <a href="#pilot" onClick={closeMenu}>Pilot</a>
         <a href="#fit" onClick={closeMenu}>Fit</a>
         <a href="#faq" onClick={closeMenu}>FAQs</a>
-        <a
-          className="button button-primary"
-          href={bookingUrl}
-          onClick={closeMenu}
-          {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-        >
-          <span>{bookingLabel}</span>
-          <span aria-hidden="true" className="arrow">↗</span>
-        </a>
+        <BookingLink onClick={closeMenu} />
       </nav>
     </details>
   );

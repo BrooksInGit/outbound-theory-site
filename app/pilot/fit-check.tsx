@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { BookingLink } from "@/components/BookingLink";
+import { bookingUrl } from "@/components/booking";
 import styles from "./pilot.module.css";
 
 const industries = { msp: "Managed IT services", staffing: "Staffing or recruiting", other: "Other B2B services", nonB2b: "Other" };
@@ -28,7 +30,7 @@ function assess(answers: typeof emptyAnswers) {
   return { title: "Your market needs a closer look.", text: "Before committing, confirm your reachable account count, annual client value, and follow-up capacity. We review other B2B markets case by case.", canContact: true };
 }
 
-export function FitCheck({ bookingUrl, contactEmail }: { bookingUrl?: string; contactEmail?: string }) {
+export function FitCheck({ contactEmail }: { contactEmail?: string }) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState(emptyAnswers);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -70,7 +72,7 @@ export function FitCheck({ bookingUrl, contactEmail }: { bookingUrl?: string; co
           <div>
             <h3 ref={heading} tabIndex={-1}>{result.title}</h3>
             <p>{result.text}</p>
-            {result.canContact && bookingUrl && <a className={styles.cta} href={bookingUrl}>Book a strategy call <span aria-hidden="true">↗</span></a>}
+            {result.canContact && bookingUrl && <BookingLink className={styles.cta}>Book a strategy call</BookingLink>}
             {result.canContact && !bookingUrl && contactEmail && (
               <>
                 <a className={styles.cta} href={inquiryLink(contactEmail)}>Draft a pilot inquiry <span aria-hidden="true">↗</span></a>

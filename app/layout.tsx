@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { BookingProvider } from "@/components/BookingLink";
 import "@fontsource/instrument-sans/400.css";
 import "@fontsource/instrument-sans/500.css";
 import "@fontsource/instrument-sans/600.css";
@@ -53,7 +54,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body><BookingProvider>{children}</BookingProvider></body>
     </html>
   );
 }

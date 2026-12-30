@@ -11,19 +11,19 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Connect the booking link
+## Booking
 
-Copy `.env.example` to `.env.local`, then set the live Cal.com, Calendly, HubSpot, or other scheduling URL:
+All booking buttons default to [James’s 30-minute Calendly event](https://calendly.com/james-outboundtheory/30min). The calendar loads only when a visitor opens the popup. The popup includes a direct link, and the buttons work as regular links without JavaScript. Fit-check answers stay in the browser.
+
+Optional overrides in `.env.local` or the hosting environment:
 
 ```bash
-NEXT_PUBLIC_BOOKING_URL=https://cal.com/your-live-link
+NEXT_PUBLIC_BOOKING_URL=https://calendly.com/james-outboundtheory/30min
 CONTACT_EMAIL=hello@outboundtheory.io        # optional, shown as an email fallback
 NEXT_PUBLIC_LINKEDIN_URL=https://linkedin.com/in/...  # optional, shown in the founder section
 ```
 
-Every primary CTA reads **Book a fit call** and uses this one setting: header, hero, after each section, niche cards, pilot, founder, FAQ, contact, footer, and the sticky mobile bar.
-
-Until the booking URL is set, those buttons scroll to `#contact`, which offers the 4-question fit check at `/pilot` (and the email address, if `CONTACT_EMAIL` is set) instead of a dead end.
+Calendly URLs open in the popup. Other scheduling providers open directly. An explicitly empty `NEXT_PUBLIC_BOOKING_URL=` disables scheduling and sends homepage booking buttons to `#contact`. Rebuild after changing this setting.
 
 The dedicated campaign page is at `/pilot`. Its four-question fit check runs in the browser without sending or storing answers. A favorable or review-needed result offers the configured booking link. If booking is pending, set `PILOT_CONTACT_EMAIL` to a monitored inbox to let visitors open a prefilled email draft. With neither setting, visitors receive an on-page recommendation only.
 
@@ -57,17 +57,17 @@ npm run start
 
 1. Push this folder to a GitHub repository.
 2. Import the repository at Vercel and leave the detected Next.js settings unchanged.
-3. Add `NEXT_PUBLIC_BOOKING_URL` in the Vercel project’s environment variables.
+3. Check for an existing `NEXT_PUBLIC_BOOKING_URL` override and remove it to use the default Calendly event.
 4. Deploy, then add `outboundtheory.io` and `www.outboundtheory.io` in **Project → Settings → Domains**.
 5. Vercel will show the exact DNS records to add at the domain registrar. Add only those records; registrar access is not required to prepare or deploy the project.
 
 ### Other Next.js hosting
 
-Use Node.js 20.9 or newer. The standard commands are `npm run build` and `npm run start`. Add the same booking environment variable in the host’s settings, then point the domain using the host’s DNS instructions.
+Use Node.js 20.9 or newer. The standard commands are `npm run build` and `npm run start`. Point the domain using the host’s DNS instructions.
 
 ## Before launch
 
-- Replace the booking placeholder with a real scheduling URL.
+- Confirm the booking popup and direct link show the intended event.
 - Confirm the scope language reflects the services you will actually offer.
 - Add legal/privacy pages if you later add analytics, cookies, or a contact form.
 - Add verified case studies only when real results and client permission are available.

@@ -82,7 +82,7 @@ export default function PilotPage() {
               <p>We approve third-party mailbox and software costs with you in advance and bill them separately at cost.</p>
               <p>If we miss an agreed build or launch deliverable for reasons within our control, management fees pause until it’s delivered.</p>
             </div>
-            <FitCheck bookingUrl={process.env.NEXT_PUBLIC_BOOKING_URL} contactEmail={process.env.PILOT_CONTACT_EMAIL} />
+            <FitCheck contactEmail={process.env.PILOT_CONTACT_EMAIL} />
           </div>
         </section>
 
