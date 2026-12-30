@@ -29,7 +29,7 @@ The dedicated campaign page is at `/pilot`. Its seven-question fit check runs in
 
 ## Founder section
 
-Edit the `founder` object near the top of `app/page.tsx`. To add a photo, save a square image as `public/founder.jpg` and set `photo: "/founder.jpg"`. Until then a monogram shows.
+The founder section in `app/page.tsx` uses the square WebP portrait in `app/james-brooks.webp`. `NEXT_PUBLIC_LINKEDIN_URL` optionally overrides James’s profile link.
 
 ## Version history
 

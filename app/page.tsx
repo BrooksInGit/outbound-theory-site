@@ -1,3 +1,5 @@
+import Image from "next/image";
+import founderPortrait from "./james-brooks.webp";
 import { BookingLink } from "@/components/BookingLink";
 import { bookingUrl } from "@/components/booking";
 import { MobileMenu } from "@/components/MobileMenu";
@@ -7,12 +9,10 @@ const hasBookingUrl = Boolean(bookingUrl);
 const fitCheckUrl = "/pilot#fit-check";
 const contactEmail = process.env.CONTACT_EMAIL || process.env.PILOT_CONTACT_EMAIL || "";
 
-// Founder block. Edit these before launch; drop a square photo at public/founder.jpg and set photo to "/founder.jpg".
 const founder = {
   name: "James Brooks",
   role: "Founder",
-  photo: "",
-  linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "",
+  linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://www.linkedin.com/in/james-brooks-bi-engineer/",
 };
 
 const services = [
@@ -315,12 +315,11 @@ export default function Home() {
           <div className="section-index"><span>06</span><span>Who you work with</span></div>
           <div className="founder-grid">
             <div className="founder-photo">
-              {founder.photo ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={founder.photo} alt={`${founder.name}, ${founder.role} of Outbound Theory`} width={480} height={480} />
-              ) : (
-                <span aria-hidden="true">{founder.name.split(" ").map((part) => part[0]).join("")}</span>
-              )}
+              <Image
+                src={founderPortrait}
+                alt={`Black-and-white portrait of ${founder.name}, founder of Outbound Theory, wearing a baseball cap`}
+                unoptimized
+              />
             </div>
             <div className="founder-copy">
               <h2 id="founder-heading">You work with the person <em>building your system.</em></h2>
@@ -331,7 +330,7 @@ export default function Home() {
               <p>You work directly with me. Each week, I walk you through the numbers and the replies behind them. Together we decide what to change, what to keep and where we need more evidence.</p>
               <div className="founder-meta">
                 <span><strong>{founder.name}</strong> · {founder.role}</span>
-                {founder.linkedin && <a className="text-link" href={founder.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>}
+                <a className="text-link" href={founder.linkedin} target="_blank" rel="noreferrer" aria-label={`LinkedIn profile of ${founder.name}`}>LinkedIn ↗</a>
               </div>
               <div className="section-cta-actions">
                 <BookingLink>Book a fit call with {founder.name.split(" ")[0]}</BookingLink>
