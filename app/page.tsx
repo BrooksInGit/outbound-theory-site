@@ -18,67 +18,89 @@ const founder = {
 const services = [
   {
     number: "01",
-    title: "Target the right market",
-    text: "We map the accounts, people, and buying signals that make your offer timely—then build a list you can actually defend.",
-    note: "Deliverable: segment map · buying signals · list criteria",
+    title: "Find the right buyers",
+    text: "We define your ideal customer profile, group accounts by need and look for buying signals. Then we research decision-makers and verify their contact details.",
+    note: "Market segments · buying signals · verified prospects",
   },
   {
     number: "02",
     title: "Protect your reputation",
-    text: "We keep outreach off your primary domain and configure the authentication, inboxes, and monitoring behind safe sending.",
-    note: "Separate domains · SPF/DKIM/DMARC · inbox monitoring",
+    text: "We set up dedicated sending domains, authenticate your email and monitor inbox health. Your primary domain stays separate from outbound campaigns.",
+    note: "SPF, DKIM and DMARC · deliverability monitoring",
   },
   {
     number: "03",
     title: "Run, learn, improve",
-    text: "We write the campaigns, launch controlled tests, route replies, and show you which messages are creating real interest.",
-    note: "Copy approval · campaign operations · weekly signal review",
+    text: "We write conversational cold emails, manage sending and qualify replies. Your team gets interested prospects with context for the next conversation.",
+    note: "A/B testing · reply routing · weekly performance reports",
   },
 ];
 
 const processSteps = [
-  { title: "Diagnose", timing: "Week 1", deliverable: "Targeting brief", text: "We pressure-test the offer, define the best-fit segment, and agree on what makes a reply qualified." },
-  { title: "Build", timing: "Weeks 1–2", deliverable: "Infrastructure + campaigns", text: "We prepare separate sending domains, source and verify the list, and write the first campaign angles for your approval." },
-  { title: "Launch", timing: "Weeks 2–4", deliverable: "Live sequences", text: "We release controlled sends, monitor delivery and response quality, and route interested prospects to your team." },
-  { title: "Improve", timing: "Every week", deliverable: "Signal report + next tests", text: "We show you what the market is saying, refine the message, and scale only the segments and angles earning attention." },
+  { title: "Diagnose", timing: "Research", deliverable: "Targeting brief", text: "We look at your best customers. What changed just before they bought? Who made the decision? We use those patterns to choose an audience and define a qualified reply." },
+  { title: "Build", timing: "Preparation", deliverable: "Approved campaign", text: "We prepare the sending infrastructure and verify each prospect list. You review the audience and the emails, including the reason we’re reaching out now." },
+  { title: "Launch", timing: "Live pilot", deliverable: "Reply qualification", text: "We start with small groups, monitor delivery and read the replies. When a buyer shows interest, we pass along the conversation and the account details." },
+  { title: "Improve", timing: "Every week", deliverable: "Report and next test", text: "We compare reply quality across segments and run A/B tests that change one thing at a time. Each week, we show you what changed and what we’ll test next." },
+];
+
+const phases = [
+  {
+    title: "Preparation",
+    summary: "Build the foundation for a targeted campaign.",
+    items: ["Define your ideal customer profile", "Research target markets and buying signals", "Configure sending domains and mailboxes", "Check authentication and deliverability", "Source and verify prospects", "Write campaign copy for your approval"],
+  },
+  {
+    title: "30-Day Outbound Pilot",
+    summary: "Launch, measure and refine. Your 30 days start at launch.",
+    items: ["One-time setup and pilot fee", "30 days of live campaign management", "Test audience and message fit", "Run A/B tests and refine the campaign", "Share weekly performance reports", "Review results together at the end", "No obligation to continue"],
+  },
+  {
+    title: "Ongoing Partnership",
+    summary: "Optional, if the results and economics work for us both.",
+    items: ["Monthly retainer, month to month", "Keep sourcing verified prospects", "Manage and optimize campaigns", "Test new audiences and messages", "Qualify and route replies", "Report on performance"],
+  },
 ];
 
 const faqs = [
   {
-    q: "What exactly do you handle?",
-    a: "Strategy, prospect research, list building, campaign copy, separate sending infrastructure, campaign management, reply routing, and weekly iteration. You approve the audience and copy before anything sends; your team owns discovery, proposals, and closing.",
+    q: "What types of businesses do you work with?",
+    a: "We work with B2B companies across industries that have a proven offer, meaningful customer value and a clearly identifiable target market. We build each campaign around your buyers, the signals that indicate a need and your sales goals.",
   },
   {
-    q: "How quickly can a campaign launch?",
-    a: "Most first campaigns can launch in 2–4 weeks. The exact timing depends on offer readiness, list complexity, and the sending infrastructure required. You receive a dated launch plan after the week-one diagnostic.",
-  },
-  {
-    q: "How does the 60-day pilot reduce risk?",
-    a: "There is no setup fee or annual contract. The first 60 days are a defined build-and-test engagement; after that, you can continue month to month or stop. If we miss an agreed build or launch deliverable for reasons within our control, management fees pause until it is delivered.",
+    q: "How does the 30-day pilot work?",
+    a: "We research your market, prepare the sending infrastructure and develop the campaign with you. The 30 days start when the campaign goes live. We manage outreach, test messaging and report on performance throughout the pilot.",
   },
   {
     q: "How much does it cost?",
-    a: "The 60-day pilot starts at $3,500 per month. That includes strategy, research, infrastructure setup, copy, campaign operations, reply routing, and weekly reporting. Third-party mailbox and software costs are approved in advance and billed separately at cost.",
+    a: "We charge a one-time setup and pilot fee. We discuss pricing on the discovery call based on campaign scope and infrastructure requirements. If we both choose to continue, ongoing management runs on a monthly retainer.",
   },
   {
-    q: "Will cold email hurt my main domain?",
-    a: "The system is designed to keep outbound activity separate from your primary business domain. We use dedicated sending domains, configure authentication, control volume, and monitor inbox health. No provider can promise zero risk, but protecting your core domain is a non-negotiable part of the build.",
+    q: "Are there additional costs?",
+    a: "Third-party software, sending domains, mailboxes and other infrastructure may cost extra. We discuss these costs with you before the engagement begins.",
   },
   {
-    q: "How many meetings should I expect?",
-    a: "We do not publish a generic meeting promise because market size, offer strength, timing, and sales follow-up vary too much. During the diagnostic, we set a testable volume and response-quality benchmark for your segment, then report against it every week.",
+    q: "Am I required to continue after the pilot?",
+    a: "No. We review the results together, including the quality of sales conversations and what it costs to reach the right buyers. You can stop there. If we both see a good fit, we can continue month to month.",
+  },
+  {
+    q: "Do you guarantee results?",
+    a: "No. Demand, offer strength, targeting, messaging and sales follow-up all affect results. We measure how your market responds and use that evidence to improve the campaign.",
+  },
+  {
+    q: "How do you protect deliverability?",
+    a: "We use dedicated sending domains, configure email authentication, verify addresses and monitor delivery. We adjust sending when we see issues. Your primary domain stays separate.",
   },
   {
     q: "Do I approve the emails before they send?",
-    a: "Yes. You approve the target criteria, offer, and campaign copy before launch. We recommend changes based on market response, but nothing new goes live without a clear review process.",
+    a: "Yes. You review and approve the audience, offer and copy before launch. We agree on how to review changes as we learn from replies.",
   },
   {
-    q: "Do you work outside staffing and managed IT?",
-    a: "Selectively. Those are our initial focus areas because the sales motion is relationship-led and a well-timed conversation can be valuable. We will consider other B2B services with a clear offer, healthy deal value, and enough market to test responsibly.",
+    q: "Who manages the campaign and replies?",
+    a: "James manages the campaign. We agree on what qualifies as interest, then route those replies to your team with the conversation and account context. You handle discovery, proposals and closing.",
   },
   {
-    q: "What happens after someone replies?",
-    a: "We agree on the handoff before launch. Positive replies can be routed to your team with context, and we can help shape a simple follow-up process. Your team remains responsible for discovery, proposals, and closing.",
+    q: "What will I see in the weekly report?",
+    a: "You’ll see delivery, replies and qualified conversations by audience and message. We review what buyers said, which objections came up and what we recommend testing next.",
   },
 ];
 
@@ -128,37 +150,37 @@ export default function Home() {
       <div id="main-content">
         <section className="hero shell" aria-labelledby="hero-heading">
           <div className="hero-copy reveal">
-            <p className="eyebrow"><span>Outbound for MSPs + staffing firms</span><span>60-day pilot</span></p>
+            <p className="eyebrow"><span>B2B client acquisition · 30-day pilot</span></p>
             <h1 id="hero-heading">Qualified sales conversations—<em>without hiring <span className="mobile-break">an SDR.</span></em></h1>
             <p className="hero-lede">
-              We build and run the complete cold-email system: targeting, copy, separate sending infrastructure, campaign operations, and reply handoff. Most first campaigns launch in 2–4 weeks.
+              Outbound Theory builds and manages targeted cold email campaigns that connect B2B companies with their ideal customers and turn relevant prospects into qualified sales conversations.
             </p>
             <div className="hero-actions">
               <BookingLink />
-              <a className="text-link" href={fitCheckUrl}>Or check your fit in 4 questions <span aria-hidden="true">→</span></a>
+              <a className="text-link" href={fitCheckUrl}>Or check your fit in 7 questions <span aria-hidden="true">→</span></a>
             </div>
             <p className="focus-line">
               <strong>You approve the audience and copy.</strong> Your main domain stays out of the sending system.
             </p>
           </div>
 
-          <div className="field-note reveal reveal-delay" aria-label="Example campaign planning framework">
+          <aside className="field-note reveal reveal-delay" aria-label="Illustrative campaign framework">
             <div className="note-topline"><span>Campaign field note</span><span>No. 01</span></div>
             <div className="note-title">
               <span>Audience before<br />automation.</span>
               <span className="scribble" aria-hidden="true">the rule</span>
             </div>
             <div className="note-grid">
-              <div><small>SEGMENT</small><strong>Regional MSPs</strong><span>25–100 employees</span></div>
-              <div><small>SIGNAL</small><strong>New location</strong><span>Operational complexity</span></div>
-              <div><small>ROLE</small><strong>Owner / COO</strong><span>Budget proximity</span></div>
-              <div><small>ANGLE</small><strong>Reduce drag</strong><span>Specific, not clever</span></div>
+              <div><small>SEGMENT</small><strong>High-value B2B services</strong><span>Specialist providers</span></div>
+              <div><small>SIGNAL</small><strong>Expansion into a new market</strong><span>First regional office</span></div>
+              <div><small>ROLE</small><strong>Founder / Head of Sales</strong><span>Owns the growth plan</span></div>
+              <div><small>ANGLE</small><strong>Growth beyond referrals</strong><span>Reach buyers in the new region</span></div>
             </div>
             <div className="note-flow" aria-hidden="true">
               <span>market</span><i /><span>signal</span><i /><span>message</span><i /><span>reply</span>
             </div>
-            <p className="note-caption">Example planning framework. Every client approves the real audience, signals, and angle before launch.</p>
-          </div>
+            <p className="note-caption">Illustrative framework only. We research your audience and agree on the message with you before launch.</p>
+          </aside>
         </section>
 
         <section className="ticker" aria-label="Core capabilities">
@@ -170,9 +192,9 @@ export default function Home() {
         <section className="thesis shell section-pad">
           <div className="section-index"><span>01</span><span>The thesis</span></div>
           <div className="thesis-copy">
-            <p>Cold email is not a volume trick.</p>
-            <h2>Good outbound protects your reputation while it creates a repeatable path to new conversations.</h2>
-            <p className="body-copy">That means a narrow market, a relevant reason to reply, separate sending infrastructure, and human follow-up when interest appears.</p>
+            <p>A reason to reach out. A reason to reply.</p>
+            <h2>Who needs your offer, and why now?</h2>
+            <p className="body-copy">A company opening its first regional office may need to reach buyers beyond its referral network. That change gives us a reason to write. Sending more emails can’t replace that research.</p>
           </div>
         </section>
 
@@ -181,8 +203,8 @@ export default function Home() {
             <div className="section-heading light">
               <div className="section-index"><span>02</span><span>What we do</span></div>
               <div>
-                <h2>We run the whole system.</h2>
-                <p>One accountable partner across targeting, copy, infrastructure, sending, replies, and weekly improvement.</p>
+                <h2>We run your outbound campaign.</h2>
+                <p>Work directly with the founder on every step, from prospect research to the handoff to your sales team.</p>
               </div>
             </div>
             <div className="service-list">
@@ -197,40 +219,40 @@ export default function Home() {
             </div>
             <SectionCta
               light
-              lead="Want this running for your firm in 2–4 weeks?"
+              lead="Which buyers would you like to reach?"
               secondary={<a className="text-link" href="#pilot">See what the pilot includes <span aria-hidden="true">↓</span></a>}
             />
           </div>
         </section>
 
         <section className="verticals shell section-pad" aria-labelledby="verticals-heading">
-          <div className="section-index"><span>03</span><span>Where we begin</span></div>
+          <div className="section-index"><span>03</span><span>Who we work with</span></div>
           <div className="verticals-intro">
-            <h2 id="verticals-heading">Starting narrow on purpose.</h2>
-            <p>Deep context makes better outreach. We are beginning with two markets where timing, trust, and a relevant point of view matter.</p>
+            <h2 id="verticals-heading">Built for businesses ready to grow beyond referrals.</h2>
+            <p>The best outbound campaigns start with a proven offer, a clearly defined customer, and a business ready to turn new conversations into revenue.</p>
           </div>
           <div className="vertical-grid">
-            <article className="vertical-panel staffing">
-              <div className="vertical-kicker"><span>Focus 01</span><span>Talent</span></div>
-              <h3>Staffing &<br /><em>recruiting</em></h3>
-              <p>For specialist agencies with a clear desk, credible delivery, and a sales process ready for more hiring conversations.</p>
+            <article className="vertical-panel services-profile">
+              <div className="vertical-kicker"><span>Profile 01</span><span>Services</span></div>
+              <h3>High-value<br /><em>B2B services</em></h3>
+              <p>For businesses selling specialized services where a single new customer can generate meaningful long-term revenue.</p>
               <ul>
-                <li>Employer-side prospecting</li>
-                <li>Industry and role segmentation</li>
-                <li>Trigger-aware messaging</li>
+                <li>Proven service offering</li>
+                <li>High customer lifetime value</li>
+                <li>Clearly identifiable decision-makers</li>
               </ul>
-              <BookingLink className="panel-cta">Book a staffing fit call</BookingLink>
+              <BookingLink className="panel-cta" />
             </article>
-            <article className="vertical-panel msp">
-              <div className="vertical-kicker"><span>Focus 02</span><span>Technology</span></div>
-              <h3>Managed IT<br /><em>services</em></h3>
-              <p>For MSPs with a defined service footprint, defensible expertise, and room to grow in a reachable geography or niche.</p>
+            <article className="vertical-panel growth-profile">
+              <div className="vertical-kicker"><span>Profile 02</span><span>Growth</span></div>
+              <h3>Growth-focused<br /><em>B2B companies</em></h3>
+              <p>For companies looking to establish a repeatable acquisition channel without building an internal outbound sales team.</p>
               <ul>
-                <li>Geographic account mapping</li>
-                <li>Operational signal research</li>
-                <li>Executive-level outreach</li>
+                <li>Established product or service</li>
+                <li>Reachable target market</li>
+                <li>Capacity to handle new sales opportunities</li>
               </ul>
-              <BookingLink className="panel-cta">Book an MSP fit call</BookingLink>
+              <BookingLink className="panel-cta" />
             </article>
           </div>
         </section>
@@ -241,7 +263,7 @@ export default function Home() {
               <div className="section-index"><span>04</span><span>The process</span></div>
               <div>
                 <h2>Strategy first.<br /><em>Systems second.</em></h2>
-                <p>A dated launch plan, visible deliverables, and a weekly record of what the market is telling us.</p>
+                <p>We test who to reach, what to say and when to get in touch. Each round of replies guides the next decision.</p>
               </div>
             </div>
             <ol className="process-list">
@@ -255,42 +277,36 @@ export default function Home() {
                 </li>
               ))}
             </ol>
-            <SectionCta lead="Week 1 starts with a 30-minute fit call." />
+            <SectionCta lead="Let’s talk through your market in 30 minutes." />
           </div>
         </section>
 
         <section id="pilot" className="pilot section-dark section-pad">
           <div className="shell">
             <div className="section-heading light">
-              <div className="section-index"><span>05</span><span>The offer</span></div>
+              <div className="section-index"><span>05</span><span>A lower-risk way to start</span></div>
               <div>
-                <h2>Start with a 60-day signal pilot.</h2>
-                <p>Enough time to build the system, launch real tests, and judge the quality of the market response—without signing an annual contract.</p>
+                <h2>Prove the channel before committing to it.</h2>
+                <p>Start with a 30-day outbound pilot. We handle the research, infrastructure, and campaign execution so you can evaluate real market response before committing to an ongoing partnership.</p>
               </div>
             </div>
             <div className="pilot-grid">
-              <div className="pilot-price">
-                <span>Starting at</span>
-                <strong>$3,500</strong>
-                <span>per month · 60-day initial term</span>
-                <p>No setup fee. Continue month to month after the pilot, or stop with a complete record of what was built and learned.</p>
-              </div>
-              <div className="pilot-includes">
-                <h3>What the pilot includes</h3>
-                <ul>
-                  <li><span>01</span>ICP, segment, and buying-signal plan</li>
-                  <li><span>02</span>Verified prospect lists and campaign angles</li>
-                  <li><span>03</span>Separate sending domains, inboxes, and authentication</li>
-                  <li><span>04</span>Copywriting, campaign operations, and reply routing</li>
-                  <li><span>05</span>Weekly signal report and next-test recommendations</li>
-                </ul>
-                <p className="pilot-cost-note">Third-party mailbox and software costs are approved in advance and billed separately at cost.</p>
-              </div>
+              {phases.map((phase, index) => (
+                <article className="pilot-phase" key={phase.title}>
+                  <span>Phase 0{index + 1}</span>
+                  <h3>{phase.title}</h3>
+                  <p>{phase.summary}</p>
+                  <ul>{phase.items.map((item) => <li key={item}>{item}</li>)}</ul>
+                </article>
+              ))}
             </div>
             <div className="pilot-commitment">
-              <span>Our commitment</span>
-              <p>If we miss an agreed build or launch deliverable for reasons within our control, management fees pause until it is delivered.</p>
-              <BookingLink className="button button-light">Book a fit call for the pilot</BookingLink>
+              <span>Timing &amp; costs</span>
+              <div>
+                <p><strong>Infrastructure preparation happens before the 30-day pilot.</strong></p>
+                <p>We discuss the one-time fee on the discovery call based on your scope and requirements. Third-party infrastructure and software may cost extra. We’ll review those costs with you upfront.</p>
+              </div>
+              <BookingLink className="button button-light">Explore a pilot</BookingLink>
             </div>
           </div>
         </section>
@@ -310,9 +326,9 @@ export default function Home() {
               <h2 id="founder-heading">You work with the person <em>building your system.</em></h2>
               <p>
                 I’m {founder.name.split(" ")[0]}. I’ve spent more than ten years building data and analytics systems for large companies in automotive, media, and healthcare.
-                Outbound Theory brings the same discipline to cold email: define the market precisely, measure what the replies are telling us, and scale only what’s working.
+                I bring that same discipline to Outbound Theory. I segment your audience, design tests and track which messages lead to qualified conversations.
               </p>
-              <p>There’s no account manager in the middle. I build your targeting, review your campaigns, and walk you through the weekly report.</p>
+              <p>You work directly with me. Each week, I walk you through the numbers and the replies behind them. Together we decide what to change, what to keep and where we need more evidence.</p>
               <div className="founder-meta">
                 <span><strong>{founder.name}</strong> · {founder.role}</span>
                 {founder.linkedin && <a className="text-link" href={founder.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>}
@@ -333,19 +349,24 @@ export default function Home() {
             <article className="fit-card fit-yes">
               <div className="fit-label"><span>Best fit</span><span aria-hidden="true">◎</span></div>
               <ul>
-                <li><span>01</span><p>A new client is worth at least $10K in annual revenue.</p></li>
-                <li><span>02</span><p>There are at least 1,000 reachable accounts in your market.</p></li>
-                <li><span>03</span><p>Your team can follow up within one business day and handle 5+ sales conversations a week.</p></li>
-                <li><span>04</span><p>Your offer is stable and you have delivery capacity for new business.</p></li>
+                <li><span>01</span><p>You sell a proven B2B product or service.</p></li>
+                <li><span>02</span><p>A new customer brings meaningful revenue or lifetime value.</p></li>
+                <li><span>03</span><p>You can identify target accounts and decision-makers.</p></li>
+                <li><span>04</span><p>You want to grow beyond referrals and word of mouth.</p></li>
+                <li><span>05</span><p>Your team can follow up with interested buyers.</p></li>
+                <li><span>06</span><p>You have room to take on new customers.</p></li>
+                <li><span>07</span><p>You’re ready to test and refine your approach.</p></li>
               </ul>
             </article>
             <article className="fit-card fit-no">
               <div className="fit-label"><span>Probably not a fit</span><span aria-hidden="true">×</span></div>
               <ul>
-                <li><span>01</span><p>Your average client is worth less than $5K annually.</p></li>
-                <li><span>02</span><p>You need immediate lead volume to make the engagement viable.</p></li>
-                <li><span>03</span><p>There is no capacity to respond quickly or take sales calls.</p></li>
-                <li><span>04</span><p>You want aggressive claims, misleading personalization, or spam.</p></li>
+                <li><span>01</span><p>You’re still validating your core offer.</p></li>
+                <li><span>02</span><p>The value of a sale can’t support outbound acquisition costs.</p></li>
+                <li><span>03</span><p>Your market is too small or hard to identify.</p></li>
+                <li><span>04</span><p>You don’t have capacity to follow up on replies.</p></li>
+                <li><span>05</span><p>You expect guaranteed meetings or immediate revenue.</p></li>
+                <li><span>06</span><p>You want mass email blasts with little regard for relevance.</p></li>
               </ul>
             </article>
           </div>
@@ -370,7 +391,7 @@ export default function Home() {
             <div className="faq-list">
               {faqs.map((faq, index) => (
                 <details key={faq.q} name="faq">
-                  <summary><span>0{index + 1}</span><strong>{faq.q}</strong><i aria-hidden="true" /></summary>
+                  <summary><span>{String(index + 1).padStart(2, "0")}</span><strong>{faq.q}</strong><i aria-hidden="true" /></summary>
                   <div><p>{faq.a}</p></div>
                 </details>
               ))}
@@ -383,15 +404,15 @@ export default function Home() {
             <div className="contact-mark" aria-hidden="true"><span /><span /><span /></div>
             <p className="eyebrow"><span>A useful first conversation</span></p>
             <h2>Let’s pressure-test your <em>outbound theory.</em></h2>
-            <p>Bring your offer, your best customer profile, and your questions. We’ll tell you where we see signal—and where we do not.</p>
+            <p>Tell us about your best customers and how you win them today. We’ll discuss who else you could reach and whether a pilot makes sense.</p>
             {hasBookingUrl ? (
               <BookingLink className="button button-light">Pick a time for your fit call</BookingLink>
             ) : (
-              <a className="button button-light" href={fitCheckUrl}><span>Start with the 4-question fit check</span><Arrow /></a>
+              <a className="button button-light" href={fitCheckUrl}><span>Start with the fit check</span><Arrow /></a>
             )}
-            <p className="booking-note">30 minutes · You leave with a target segment and three outreach angles, whether or not we work together.</p>
+            <p className="booking-note">30-minute discovery call · Audience, campaign scope and pricing.</p>
             <div className="contact-alt">
-              {hasBookingUrl && <a href={fitCheckUrl}>Not ready to talk? Check your fit in 4 questions →</a>}
+              {hasBookingUrl && <a href={fitCheckUrl}>Not ready to talk? Check your fit in 7 questions →</a>}
               {contactEmail && <a href={`mailto:${contactEmail}?subject=Outbound%20Theory%20inquiry`}>Prefer email? {contactEmail}</a>}
             </div>
           </div>

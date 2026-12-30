@@ -5,29 +5,67 @@ import { BookingLink } from "@/components/BookingLink";
 import { bookingUrl } from "@/components/booking";
 import styles from "./pilot.module.css";
 
-const industries = { msp: "Managed IT services", staffing: "Staffing or recruiting", other: "Other B2B services", nonB2b: "Other" };
-const values = { high: "$10,000 or more", mid: "$5,000–$9,999", low: "Under $5,000", unsure: "Not sure yet" };
-const markets = { large: "1,000 or more", small: "Fewer than 1,000", unsure: "Not sure yet" };
-const capacity = { ready: "Yes, we can do both", partial: "We need to improve one of those", unavailable: "We don’t have capacity yet" };
-
-const questions = [
-  { name: "industry", label: "What kind of business do you run?", options: industries },
-  { name: "value", label: "What’s a typical new client worth annually?", options: values },
-  { name: "market", label: "How many companies could you realistically sell to?", options: markets },
-  { name: "capacity", label: "Can you follow up within one business day and handle five sales conversations a week?", options: capacity },
+const steps = [
+  {
+    title: "Your business",
+    questions: [
+      { name: "buyers", label: "Who buys your product or service?", options: { business: "Businesses", mixed: "Businesses and consumers", consumer: "Consumers only" } },
+      { name: "offer", label: "How established is your B2B offer?", options: { proven: "Repeat sales to businesses", early: "A few initial sales", testing: "Still validating the offer" } },
+    ],
+  },
+  {
+    title: "Your market",
+    questions: [
+      { name: "value", label: "Can your average customer’s lifetime value support the cost of winning them through outbound?", options: { high: "Yes, with room for profit", unsure: "I need to check the numbers", low: "No, margins are too tight" } },
+      { name: "market", label: "How large is your market, and can you identify the buyers?", options: { broad: "Many, with clear buyers", niche: "A niche with known buyers", unsure: "Still mapping the market", limited: "Very few accessible buyers" } },
+    ],
+  },
+  {
+    title: "Your sales process",
+    questions: [
+      { name: "source", label: "How do you win most new customers today?", options: { referrals: "Referrals and word of mouth", inbound: "Inbound or paid marketing", outbound: "Direct outreach", other: "Partnerships or other channels" } },
+      { name: "capacity", label: "Can your team follow up promptly and take on new customers?", options: { ready: "Yes, we can do both", partial: "We need to plan for it", unavailable: "No capacity right now" } },
+      { name: "readiness", label: "Are you ready to test and refine a campaign during a paid 30-day live pilot?", options: { ready: "Yes, ready to test", exploring: "I’m exploring the scope", guarantee: "I need guaranteed results" } },
+    ],
+  },
 ] as const;
 
+const questions = steps.flatMap<(typeof steps)[number]["questions"][number]>((step) => step.questions);
 type AnswerKey = (typeof questions)[number]["name"];
-const emptyAnswers: Record<AnswerKey, string> = { industry: "", value: "", market: "", capacity: "" };
+const emptyAnswers: Record<AnswerKey, string> = { buyers: "", offer: "", value: "", market: "", source: "", capacity: "", readiness: "" };
 
 function assess(answers: typeof emptyAnswers) {
-  if (answers.industry === "nonB2b" || answers.value === "low" || answers.capacity === "unavailable") {
-    return { title: "The pilot may be too early.", text: "Revisit once you have a defined B2B offer, enough revenue per client to support the pilot, and someone ready to follow up on interested replies.", canContact: false };
+  const blockers = [
+    answers.buyers === "consumer" && "This pilot is for companies selling to other businesses. It won’t reach individual consumers.",
+    answers.offer === "testing" && "Validate your B2B offer with paying customers first. Their reasons for buying will guide your targeting and message.",
+    answers.value === "low" && "Review your margins and customer lifetime value before investing in managed outreach.",
+    answers.market === "limited" && "Identify more reachable accounts and decision-makers before running a campaign.",
+    answers.capacity === "unavailable" && "Make room for new customers and assign someone to follow up with interested buyers before launching.",
+    answers.readiness === "guarantee" && "The pilot tests real market response. We can’t guarantee meetings or revenue.",
+  ];
+  const blocker = blockers.find(Boolean);
+  if (blocker) return { title: "The pilot may not be a fit right now.", text: blocker, canContact: false };
+
+  const review = [
+    answers.offer === "early" && "what your first customers have in common",
+    answers.value === "unsure" && "what you can afford to spend to win a customer",
+    answers.market !== "broad" && "how many decision-makers you can reach",
+    answers.capacity === "partial" && "who will handle replies and new customers",
+    answers.readiness === "exploring" && "the pilot scope and costs",
+  ].filter((topic): topic is string => typeof topic === "string");
+
+  if (review.length) {
+    const topics = new Intl.ListFormat("en").format(review);
+    return { title: "Let’s look a little closer.", text: `Before deciding on a pilot, let’s discuss ${topics} on a discovery call.`, canContact: true };
   }
-  if (answers.industry !== "other" && answers.value === "high" && answers.market === "large" && answers.capacity === "ready") {
-    return { title: "Your market looks like a fit.", text: "You meet our starting criteria. The next step is to confirm your target accounts and what a qualified reply would look like for your team.", canContact: true };
-  }
-  return { title: "Your market needs a closer look.", text: "Before committing, confirm your reachable account count, annual client value, and follow-up capacity. We review other B2B markets case by case.", canContact: true };
+
+  const nextSteps: Record<string, string> = {
+    referrals: "Let’s identify buyers like your best referrals who are outside your network.",
+    inbound: "Let’s use what you know about inbound customers to find similar buyers earlier.",
+    outbound: "Let’s review your current outreach and choose a segment or message to test.",
+    other: "Let’s look at how you win customers today and where direct outreach could help.",
+  };
+  return { title: "You look like a good fit.", text: nextSteps[answers.source], canContact: true };
 }
 
 export function FitCheck({ contactEmail }: { contactEmail?: string }) {
@@ -35,7 +73,7 @@ export function FitCheck({ contactEmail }: { contactEmail?: string }) {
   const [answers, setAnswers] = useState(emptyAnswers);
   const heading = useRef<HTMLHeadingElement>(null);
   const hasStarted = useRef(false);
-  const isResult = step === 2;
+  const isResult = step === steps.length;
   const result = isResult ? assess(answers) : null;
 
   useEffect(() => {
@@ -53,7 +91,7 @@ export function FitCheck({ contactEmail }: { contactEmail?: string }) {
       const option = Object.entries(options).find(([key]) => key === answers[name]);
       return `${label} ${option?.[1] ?? ""}`;
     }).join("\n");
-    const message = `Hi Outbound Theory,\n\nI’d like to discuss the 60-day pilot.\n\n${emailBody}\n\nCompany website: `;
+    const message = `Hi Outbound Theory,\n\nI’d like to discuss the 30-day outbound pilot.\n\n${emailBody}\n\nCompany website: `;
     return `mailto:${email}?subject=Outbound%20Theory%20pilot%20inquiry&body=${encodeURIComponent(message)}`;
   }
 
@@ -61,18 +99,19 @@ export function FitCheck({ contactEmail }: { contactEmail?: string }) {
     <div className={styles.check}>
       <h2 id="fit-check" className={styles.checkTitle} tabIndex={-1}>Is your market a fit?</h2>
       <noscript>
-        <p>Enable JavaScript to use the fit check. The pilot is designed for MSPs and staffing firms with at least $10,000 in annual revenue per new client, 1,000 reachable accounts, and a team ready to follow up within one business day and handle five sales conversations a week.</p>
+        <p>Enable JavaScript for the seven-question fit check. This pilot works best for established B2B offers with a reachable audience, healthy customer economics and capacity to follow up.</p>
+        {bookingUrl && <a className={styles.cta} href={bookingUrl}>Book a discovery call</a>}
       </noscript>
       <div className={styles.checkInteractive}>
         <div className={styles.progress} aria-hidden="true">
-          <span data-complete="true" /><span data-complete={step >= 1} />
+          {steps.map(({ title }, index) => <span key={title} data-complete={step >= index} />)}
         </div>
-        <p className={styles.stepLabel}>{isResult ? "Your recommendation" : `Step ${step + 1} of 2`}</p>
+        <p className={styles.stepLabel}>{isResult ? "Your recommendation" : `Step ${step + 1} of ${steps.length}`}</p>
         {result ? (
           <div>
             <h3 ref={heading} tabIndex={-1}>{result.title}</h3>
             <p>{result.text}</p>
-            {result.canContact && bookingUrl && <BookingLink className={styles.cta}>Book a strategy call</BookingLink>}
+            {result.canContact && bookingUrl && <BookingLink className={styles.cta}>Book a discovery call</BookingLink>}
             {result.canContact && !bookingUrl && contactEmail && (
               <>
                 <a className={styles.cta} href={inquiryLink(contactEmail)}>Draft a pilot inquiry <span aria-hidden="true">↗</span></a>
@@ -83,8 +122,8 @@ export function FitCheck({ contactEmail }: { contactEmail?: string }) {
           </div>
         ) : (
           <form onSubmit={advance}>
-            <h3 ref={heading} tabIndex={-1}>{step === 0 ? "Your business" : "Your sales capacity"}</h3>
-            {questions.slice(step * 2, step * 2 + 2).map(({ name, label, options }) => (
+            <h3 ref={heading} tabIndex={-1}>{steps[step].title}</h3>
+            {steps[step].questions.map(({ name, label, options }) => (
               <label className={styles.field} key={name}>
                 {label}
                 <select required value={answers[name]} onChange={(event) => setAnswers({ ...answers, [name]: event.target.value })}>
@@ -94,8 +133,8 @@ export function FitCheck({ contactEmail }: { contactEmail?: string }) {
               </label>
             ))}
             <div className={styles.checkActions}>
-              <button className={styles.cta} type="submit">{step === 0 ? "Continue" : "Show my fit"} <span aria-hidden="true">→</span></button>
-              {step === 1 && <button className={styles.secondary} type="button" onClick={() => setStep(0)}>Back</button>}
+              <button className={styles.cta} type="submit">{step === steps.length - 1 ? "Show my fit" : "Continue"} <span aria-hidden="true">→</span></button>
+              {step > 0 && <button className={styles.secondary} type="button" onClick={() => setStep(step - 1)}>Back</button>}
             </div>
           </form>
         )}

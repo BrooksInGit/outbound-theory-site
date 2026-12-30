@@ -146,11 +146,8 @@
 .terms .kicker { color: var(--lime); }
 .terms h2 { margin-block: .7rem 1.5rem; max-width: 16ch; font-size: clamp(2rem, 4vw, 3.5rem); }
 .terms p + p { margin-top: .9rem; }
-.terms p:not(.kicker, .price, .initialTerm) { max-width: 42ch; color: #d4d8d5; }
-.price small { display: block; font-size: .82rem; }
-.price strong { font: 400 clamp(2.65rem, 6vw, 4.65rem)/1 var(--serif); letter-spacing: -.05em; }
-.price span { font-size: .9rem; }
-.terms .initialTerm { margin-top: .25rem; font-weight: 600; }
+.terms p:not(.kicker) { max-width: 42ch; color: #d4d8d5; }
+.terms strong { color: var(--pilot-paper); }
 
 .check {
   min-width: 0;
@@ -159,15 +156,17 @@
   color: var(--ink);
 }
 .checkTitle { scroll-margin-top: 1.5rem; font-size: clamp(2rem, 4vw, 3rem); }
-.progress { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; margin-top: .8rem; }
+.progress { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .35rem; margin-top: .8rem; }
 .progress span { height: .2rem; background: var(--pilot-line); }
 .progress span[data-complete="true"] { background: var(--blue); }
 .stepLabel { margin-block: .55rem 1.1rem; color: var(--blue-deep); }
 .check h3 { margin-bottom: .75rem; font-size: 1.65rem; }
 .check h3:focus { outline-offset: .2rem; }
-.field { display: grid; gap: .35rem; margin-top: .8rem; font-weight: 600; }
+.field { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; margin-top: .8rem; font-weight: 600; }
 .field select {
   width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
   min-height: 2.85rem;
   padding: .5rem .65rem;
   border: 1px solid #777b7b;

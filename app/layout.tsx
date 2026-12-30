@@ -10,19 +10,21 @@ import "./globals.css";
 
 const siteUrl = "https://outboundtheory.io";
 
+const title = "Outbound Theory | B2B Cold Email & Outbound Lead Generation";
+const description = "Outbound Theory is a founder-led B2B outbound agency specializing in targeted cold email campaigns, prospect research, and qualified sales conversations. Validate outbound with a structured 30-day pilot before committing to an ongoing partnership.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Cold Email for MSPs & Staffing Agencies | Outbound Theory",
+    default: title,
     template: "%s | Outbound Theory",
   },
-  description:
-    "Outbound Theory builds and runs cold-email systems for MSPs and staffing agencies. Start with a focused 60-day pilot from $3,500 per month.",
+  description,
   keywords: [
     "B2B lead generation",
     "cold email agency",
-    "staffing agency lead generation",
-    "MSP lead generation",
+    "B2B client acquisition",
+    "prospect research",
     "outbound sales",
   ],
   authors: [{ name: "Outbound Theory" }],
@@ -32,15 +34,13 @@ export const metadata: Metadata = {
     type: "website",
     url: siteUrl,
     siteName: "Outbound Theory",
-    title: "Cold Email for MSPs & Staffing Agencies | Outbound Theory",
-    description:
-      "A complete cold-email system—targeting, copy, infrastructure, campaign operations, and reply handoff—built for MSPs and staffing agencies.",
+    title,
+    description,
   },
   twitter: {
     card: "summary",
-    title: "Cold Email for MSPs & Staffing Agencies | Outbound Theory",
-    description:
-      "A complete cold-email system for MSPs and staffing agencies, starting with a focused 60-day pilot.",
+    title,
+    description,
   },
   robots: { index: true, follow: true },
 };

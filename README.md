@@ -25,7 +25,7 @@ NEXT_PUBLIC_LINKEDIN_URL=https://linkedin.com/in/...  # optional, shown in the f
 
 Calendly URLs open in the popup. Other scheduling providers open directly. An explicitly empty `NEXT_PUBLIC_BOOKING_URL=` disables scheduling and sends homepage booking buttons to `#contact`. Rebuild after changing this setting.
 
-The dedicated campaign page is at `/pilot`. Its four-question fit check runs in the browser without sending or storing answers. A favorable or review-needed result offers the configured booking link. If booking is pending, set `PILOT_CONTACT_EMAIL` to a monitored inbox to let visitors open a prefilled email draft. With neither setting, visitors receive an on-page recommendation only.
+The dedicated campaign page is at `/pilot`. Its seven-question fit check runs in the browser without sending or storing answers. A favorable or review-needed result offers the configured booking link. If booking is pending, set `PILOT_CONTACT_EMAIL` to a monitored inbox to let visitors open a prefilled email draft. With neither setting, visitors receive an on-page recommendation only.
 
 ## Founder section
 

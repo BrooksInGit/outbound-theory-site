@@ -31,7 +31,7 @@ export function StickyCta() {
 
   return (
     <div className={`sticky-cta${visible ? " is-visible" : ""}`} aria-hidden={!visible}>
-      <span>60-day pilot · from $3,500/mo</span>
+      <span>30-day outbound pilot</span>
       <BookingLink tabIndex={visible ? 0 : -1} />
     </div>
   );
