@@ -96,7 +96,7 @@ const faqs = [
   },
   {
     q: "Who manages the campaign and replies?",
-    a: "James manages the campaign. We agree on what qualifies as interest, then route those replies to your team with the conversation and account context. You handle discovery, proposals and closing.",
+    a: "Outbound Theory manages the campaign. We agree on what qualifies as interest, then route those replies to your team with the conversation and account context. You handle discovery, proposals and closing.",
   },
   {
     q: "What will I see in the weekly report?",
